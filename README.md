@@ -28,6 +28,7 @@
 </p>
 
 <p align="center">
+  <a href="#-download">Download</a> •
   <a href="#-features">Features</a> •
   <a href="#-getting-started">Getting started</a> •
   <a href="#-using-the-app">Using the app</a> •
@@ -35,6 +36,27 @@
   <a href="#-project-structure">Project structure</a> •
   <a href="#-troubleshooting">Troubleshooting</a>
 </p>
+
+## 📥 Download
+
+Ready-made apps are on the **[Releases page](https://github.com/Inzamam20/Virtual-Piano/releases)**. They include
+Java, so there's nothing else to install:
+
+| System | File | How to run |
+|---|---|---|
+| **Windows** | `…-windows-x64.msi` | Installer: run it, then start *Virtual Piano* from the Start menu |
+| **Windows** | `…-windows-x64.zip` | Portable: unzip anywhere and run `Virtual Piano.exe` |
+| **macOS** (Apple Silicon) | `…-macos-arm64.dmg` | Open it and drag *Virtual Piano* to Applications |
+| **Linux** (Ubuntu/Debian) | `…-linux-x64.deb` | `sudo apt install ./VirtualPiano-…-linux-x64.deb` |
+| **Linux** (any) | `…-linux-x64.tar.gz` | Extract, then run `Virtual Piano/bin/Virtual Piano` |
+
+The apps come with the *Salamander Grand Piano (Light)* SoundFont and start on it. The apps aren't code-signed, so the
+first launch may show a warning:
+
+- **Windows:** *"Windows protected your PC"*: click **More info → Run anyway**.
+- **macOS:** *"can't be opened"*: go to **System Settings → Privacy & Security** and click **Open Anyway**.
+
+To run the latest code instead, or to work on it, see [Getting started](#-getting-started).
 
 ## 🧰 Built with
 
@@ -58,7 +80,7 @@ Without an account:
   more realistic instruments
 - **MIDI recording**: press *Record*, play, press *Record* again and a `.mid` file is saved, including every
   instrument switch
-- **Playback**: press *▶ Play* to choose a recording and hear it with the same piano sound as the app
+- **Playback**: press *▶ Play* to choose a recording and hear it with exactly the app's sounds
 - **Dark and light mode** (*Toggle Theme*)
 
 After you *Sign Up* / *Sign In*:
@@ -71,6 +93,8 @@ After you *Sign Up* / *Sign In*:
 - **Easter egg**: type `hundred` on the main menu and the piano turns into a drum kit
 
 ## 🚀 Getting started
+
+This runs the app from the source code. To just use the app, [download it](#-download) instead.
 
 The only thing you need to install is **Java (a JDK, version 19 or newer; 21 recommended)**. Everything else is
 downloaded automatically: the included Maven wrapper (`mvnw` / `mvnw.cmd`) downloads Maven, and Maven downloads
@@ -168,6 +192,12 @@ The first run takes a few minutes while it downloads Maven, JavaFX and SQLite. L
 
 ## 🎼 Using the app
 
+### Tuner (octaves)
+
+The **Tuner** slider moves the whole keyboard from −3 to +3 octaves, and the app remembers where you left it. Moving it
+keeps your instrument, and drum mode stays on. At **+3** the top five keys would go above the highest MIDI note (127),
+so they stay silent.
+
 ### Recording
 
 1. Open the piano.
@@ -181,9 +211,10 @@ is saved automatically.
 
 ### Instruments
 
-The **Instrument** dropdown next to the *Tuner* lists every instrument in the current sound set: 128 General MIDI
-instruments, from *1. Piano 1* to *128. Gun Shot*. Pick one and the keys play with it straight away. The choice is kept
-when you move the tuner, and it's shared between the piano and the game.
+The **Instrument** dropdown next to the *Tuner* lists all 128 General MIDI instruments of the current sound set (with
+the built-in set: *1. Piano 1* to *128. Gun Shot*). Pick one and the keys play with it straight away. The list opens
+with your current instrument in the middle. The choice is shared between the piano and the game, and remembered next
+time you start the app.
 
 While recording, every switch is saved at the moment you make it. A recording that goes from piano to violin halfway
 through plays back the same way. In drum mode (the `hundred` easter egg) the dropdown is disabled, because drums always
@@ -200,29 +231,32 @@ the background. The piano keeps working while it loads, and then the instrument 
 the player all use the chosen set, and it's remembered next time. Files added while the app is running show up the next
 time you open the piano.
 
+The downloadable apps already include *Salamander Grand Piano (Light)* and start on it.
+
 A SoundFont is loaded **on top of** the built-in sounds. Anything it doesn't contain still plays with the built-in sound
 and is marked `· built-in` in the instrument list. So a piano-only SoundFont gives you its real piano, while violin,
 flute and drum mode keep working.
 
-| SoundFont | Size | Good for | Licence |
-|---|---|---|---|
-| **GeneralUser GS** by S. Christian Collins | ~30 MB | **best all-rounder to start with**: every instrument well balanced, small and fast to load | free to use and share; see its licence file |
-| **FluidR3_GM** | ~140 MB | a classic full General MIDI set, strong pianos and strings | MIT |
-| **MuseScore_General** | ~200 MB | richest orchestral sound (strings, brass, choir) and good pianos | MIT |
-| **Salamander Grand Piano** (`.sf2` versions) | varies | piano only, the most realistic grand piano; other instruments won't exist | CC-BY |
+| SoundFont | Size | Good for | Licence | Download from |
+|---|---|---|---|---|
+| **GeneralUser GS** by S. Christian Collins | ~30 MB | **best all-rounder to start with**: every instrument well balanced, small and fast to load (see [Known issues](#-known-issues)) | free to use; see its licence file | [official page](https://schristiancollins.com/generaluser.php) |
+| **FluidR3_GM** | ~140 MB | a classic full General MIDI set, strong pianos and strings | MIT | [Polyphone library](https://www.polyphone.io/en/soundfonts/instrument-sets/250-fluidr3-gm) (`.rar`: extract it) |
+| **MuseScore_General** | ~200 MB | richest orchestral sound (strings, brass, choir) and good pianos | MIT | listed in the [MuseScore 3 handbook](https://musescore.org/en/handbook/3/soundfonts-and-sfz-files) (take the **SF2**) |
+| **Salamander Grand Piano** (`.sf2` versions) | ~25–600 MB | piano only, the most realistic grand piano | CC-BY 3.0 | [Soundfont4U](https://sites.google.com/site/soundfonts4u), *Piano* section |
 
 Things to know:
 
 - Java can read **`.sf2`** (and `.dls`) files, but **not `.sf3`** (compressed). Some SoundFonts are offered as both,
   so pick the `.sf2` download.
-- SoundFonts are git-ignored because of their size, so they stay on your computer. Check each one's licence before
-  sharing it.
+- GitHub rejects files over 100 MB, so a SoundFont that big has to be listed in `.gitignore` (like the YDP Grand
+  Piano here). Check each SoundFont's licence before committing it to a public repository.
 - Big SoundFonts take a second or two to load the first time you pick them.
 
 ### Playback
 
-Click **▶ Play**, pick a `.mid` file, and it plays through the same synthesizer and piano sound the app uses, so it
-sounds exactly like it did when you played it. Click **■ Stop** to stop early.
+On the piano screen, click **▶ Play** and pick a `.mid` file. It plays with the current sound set and switches
+instruments wherever the recording did, so it sounds exactly like it did when you played it. Click **■ Stop** to stop
+early. With a big SoundFont there can be a short pause before playback starts while it loads.
 
 Recordings are standard MIDI files, so they also open in any MIDI player or music program, for example MuseScore
 (which shows them as sheet music), GarageBand or a DAW. Other programs use their own instruments, so they will sound
@@ -230,15 +264,20 @@ a bit different from the app.
 
 ### Where your data is saved
 
-Everything is kept inside the project folder:
+**Downloaded app:** everything goes in a **VirtualPiano** folder in your user folder: `C:\Users\<you>\VirtualPiano`
+on Windows, `~/VirtualPiano` on macOS and Linux. It holds `data/`, `recordings/` and `soundfonts/`, where you can
+add your own SoundFonts.
+
+**Running from the project:** everything is kept inside the project folder:
 
 | | Location |
 |---|---|
 | Database | `data/piano.db` |
+| Chosen sound set and instrument | `data/settings.properties` |
 | Recordings | `recordings/` |
 
-Both folders, and any `*.db` file, are listed in `.gitignore`, so your database and recordings are **never committed
-or pushed**. Both folders are created automatically when the app first needs them. Because the data lives in the
+`data/`, any `*.db` file and your own recordings are listed in `.gitignore`, so they're **never committed or
+pushed**. Only the sample MIDI files in `recordings/samples/` are part of the repository. Both folders are created automatically when the app first needs them. Because the data lives in the
 project folder, deleting or re-cloning the project also removes it, so back up `data/` and `recordings/` first if you
 need them.
 
@@ -247,7 +286,7 @@ start it from. *Settings → Open Record folder* opens the recordings folder (wh
 
 The database is a single [SQLite](https://sqlite.org/) file that the app creates on first run, including the game
 songs. It holds accounts, settings, key bindings, songs, scores and chat messages. To reset everything, close the app
-and delete `piano.db`.
+and delete the `data/` folder.
 
 Because the database is local, chat and the overall best score only include accounts on the same computer.
 
@@ -255,12 +294,13 @@ Because the database is local, chat and the overall best score only include acco
 
 ### Sound
 
-The piano uses the synthesizer built into Java (`javax.sound.midi`). Each key calls `MidiChannel.noteOn(...)` on
-channel 0 (piano), or on channel 9 (drums) after the easter egg.
+The piano uses the synthesizer built into Java (`javax.sound.midi`), one instance shared by the piano and game screens.
+Each key calls `MidiChannel.noteOn(...)` on channel 0, set to the chosen instrument, or on channel 9 (drums) after the
+easter egg.
 
 ### MIDI recording
 
-Every key press goes through one method, `Piano_Controller.playNote()`. It plays the sound and also passes the note to
+Every key press goes through one method, `playNote()`, in both the piano and the game screen. It plays the sound and also passes the note to
 [`MidiRecorder`](src/main/java/com/example/virtualpiano/MidiRecorder.java):
 
 ```
@@ -301,9 +341,10 @@ it plays.
 synthesizer shared by the piano and game screens**, opened once, so opening a screen or moving the tuner never reloads a
 big SoundFont. It lists the sound sets (built-in plus every SoundFont in `soundfonts/`), loads the chosen one on top of
 the built-in set in a background thread, lists the instruments, and saves the chosen sound set and instrument in
-`data/settings.properties`. Loading an instrument into the
-synthesizer does **not** select it: a channel keeps playing program 0 (piano) until `channel.programChange(n)` is
-called. That's the line that makes the dropdown work, and the recorder saves the same change as a MIDI
+`data/settings.properties`.
+
+Loading an instrument into the synthesizer does **not** select it: a channel keeps playing program 0 (piano) until
+`channel.programChange(n)` is called. That's the line that makes the dropdown work, and the recorder saves the same change as a MIDI
 `PROGRAM_CHANGE` event.
 
 ### Database
@@ -322,9 +363,12 @@ first use it creates these tables:
 ## 📁 Project structure
 
 ```
-data/piano.db                    your database (created on first run, git-ignored)
+.github/workflows/release.yml    builds the Windows/macOS/Linux apps and publishes a release
+packaging/                       package.sh (the build recipe), app icons, credits for the bundled SoundFont
+data/                            your database and saved choices (created on first run, git-ignored)
 recordings/                      your recordings (git-ignored)
-soundfonts/                      put .sf2 SoundFonts here for more sound sets (the .sf2 files are git-ignored)
+recordings/samples/              sample MIDI files to try with ▶ Play
+soundfonts/                      SoundFonts (sound sets); SalC5Light2.sf2 is also bundled with the releases
 src/main/java/com/example/virtualpiano/
 ├── VirtualPianoMain.java        app entry point
 ├── MenuSwitch.java              screen navigation and keyboard handling for each screen
@@ -337,12 +381,39 @@ src/main/java/com/example/virtualpiano/
 ├── mySettings.java              app-wide settings, key-binding tables, data and recordings paths
 ├── *Controller.java             one controller per screen (login, register, menus, settings, chat, ...)
 ├── audioRecorder.java           old microphone-to-WAV recorder (no longer used)
-└── MiDi.java                    early MIDI experiments (no longer used)
+├── MiDi.java                    early MIDI experiments (no longer used)
+└── Note.java                    unused
 src/main/resources/com/example/
-├── virtualpiano/*.fxml          screen layouts (dark and white versions)
+├── virtualpiano/*.fxml          screen layouts (dark and white versions; PianoTemporary.fxml is unused)
 ├── virtualpiano/*.css           styles
 └── img/                         images and icons
 ```
+
+## 📦 Making a release
+
+Releases are built by **GitHub Actions** ([`release.yml`](.github/workflows/release.yml)) on GitHub's own Windows,
+macOS and Linux machines, so you don't need any of them yourself.
+
+1. Pick a version number, e.g. `1.0.0` (the first number must be at least 1).
+2. Tag the commit you want to release and push the tag:
+
+   ```bash
+   git tag v1.0.0
+   git push origin v1.0.0
+   ```
+
+3. Watch it on the repository's **Actions** tab. After about 10 minutes, the **Releases** page has *v1.0.0* with the
+   Windows, macOS and Linux files attached.
+
+**Test build without releasing:** **Actions → Build release packages → Run workflow**. The files appear as downloadable
+*artifacts* on that run, and no release is created.
+
+**Build locally:** `bash packaging/package.sh 1.0.0` (from Git Bash on Windows) builds the package for your own system
+into `target/release/`. The Windows `.msi` installer needs the [WiX Toolset 3](https://wixtoolset.org/); without it you
+still get the portable `.zip`.
+
+How it works: [`package.sh`](packaging/package.sh) builds the app with Maven, then uses the JDK's **`jpackage`** to
+bundle it with a trimmed Java runtime that includes JavaFX. The SoundFonts listed in `BUNDLED_SOUNDFONTS` in that script are bundled too (currently `soundfonts/SalC5Light2.sf2`).
 
 ## 🩺 Troubleshooting
 
@@ -362,6 +433,10 @@ This is only needed while things are being downloaded.
 **No sound.** Check that the system's default audio output works. The app uses Java's built-in synthesizer, which
 plays through the default output device.
 
+**Sound stops, and the console shows `ArrayIndexOutOfBoundsException` in thread `JitterCorrector`.** Java's synthesizer
+crashed while mixing a sound from the current SoundFont (seen with GeneralUser GS), and its audio thread stopped.
+Restart the app. If it keeps happening, pick another sound set.
+
 ## 🎨 Editing the screens
 
 The screens are `.fxml` files in `src/main/resources/com/example/virtualpiano/`. You can edit them visually with
@@ -370,5 +445,15 @@ version and a `...White.fxml` light version.
 
 ## 🐞 Known issues
 
+- Java's built-in synthesizer can crash on some sounds of the **GeneralUser GS** SoundFont (an overflow inside
+  `SoftLinearResampler2`). After that the app is silent until it's restarted. The built-in sounds and the piano-only
+  SoundFonts haven't shown this.
 - The daily login streak never increases, because of a date comparison bug in `SQL.loadSettings`.
 - Passwords are only lightly scrambled (XOR), not securely hashed. Don't reuse a real password.
+
+## 🙏 Credits
+
+- **Salamander Grand Piano (Light)** SoundFont, bundled with the downloadable apps: by Ziya Mete Demircan
+  ([website](https://rytmenpinne.wordpress.com/sounds-and-such/salamander-grandpiano/)), from the Salamander Grand
+  Piano samples by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)). Its licence is
+  **free for non-commercial use**; see [`packaging/soundfonts/CREDITS.md`](packaging/soundfonts/CREDITS.md).

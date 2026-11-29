@@ -26,17 +26,32 @@ public class mySettings {
     public static char[] intCodeToChar = new char[MAXCODE];
     public static int[] charToIntCode = new int[MAXCODE];
 
-    // Everything the app saves lives inside the project (repo) folder.
-    // Both folders are listed in .gitignore, so they are never committed.
-    public static String appDataPath = findProjectFolder();
+    // Where everything the app saves lives:
+    //  - run from the project (mvnw javafx:run): inside the project folder (data/ and recordings/ are git-ignored)
+    //  - installed from a release: a "VirtualPiano" folder in the user's home folder
+    //    (C:\Users\<name>\VirtualPiano, ~/VirtualPiano), because the install folder
+    //    (e.g. C:\Program Files) can't be written to
+    public static String appDataPath = isInstalledApp() ? userDataFolder() : findProjectFolder();
 
-    // SQLite database file (created automatically on first run): <project>/data/piano.db
+    // SQLite database file (created automatically on first run): <data folder>/data/piano.db
     public static String databasePath = appDataPath + File.separator + "data" + File.separator + "piano.db";
 
-    // Where recordings are saved: <project>/recordings
+    // Where recordings are saved: <data folder>/recordings
     public static String folderPath = appDataPath + File.separator + "recordings";
     static {
         new File(folderPath).mkdirs();
+        // an installed app also gets an empty soundfonts folder, so users can see where SoundFonts go
+        if (isInstalledApp()) new File(appDataPath, "soundfonts").mkdirs();
+    }
+
+    /** True when running as an app built by jpackage (an installed release), not from the project. */
+    public static boolean isInstalledApp() {
+        return System.getProperty("jpackage.app-path") != null;
+    }
+
+    /** <user home>/VirtualPiano, e.g. C:\Users\<name>\VirtualPiano (not inside OneDrive). */
+    private static String userDataFolder() {
+        return new File(System.getProperty("user.home"), "VirtualPiano").getAbsolutePath();
     }
 
     /**

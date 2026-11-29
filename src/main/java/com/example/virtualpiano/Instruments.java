@@ -46,8 +46,11 @@ public class Instruments {
     /** Program number (0-127) of the chosen instrument. Shared by the piano and game screens. 0 = piano. */
     public static int current = readInt("instrument", 0, 127);
 
-    /** id of the chosen sound set: BUILT_IN, or a SoundFont file name. */
-    private static String currentSet = saved.getProperty("soundset", BUILT_IN);
+    /**
+     * id of the chosen sound set: BUILT_IN, or a SoundFont file name. With nothing saved yet, a fresh install
+     * starts on the SoundFont bundled with the release (if any), otherwise on the built-in sounds.
+     */
+    private static String currentSet = saved.getProperty("soundset", defaultSoundSetId());
 
     private static Synthesizer shared;                                   // used by the piano and game screens
     private static final Map<String, Soundbank> loadedSoundFonts = new HashMap<>();
@@ -55,19 +58,50 @@ public class Instruments {
 
     // ------------------------------------------------------------------ sound sets
 
-    /** Built-in first, then every SoundFont in the soundfonts folder (by file name). */
+    /**
+     * Built-in first, then every SoundFont (by file name) from the soundfonts folder and, in an installed app,
+     * the ones bundled with it. A file in the user's folder wins over a bundled one with the same name.
+     */
     public static List<SoundSet> soundSets() {
         List<SoundSet> sets = new ArrayList<>();
         sets.add(new SoundSet(BUILT_IN, BUILT_IN_NAME, null));
-        File[] files = new File(soundFontFolder).listFiles((dir, name) -> {
+        Map<String, File> byName = new TreeMap<>();
+        for (File f : soundFontFiles(bundledSoundFontFolder())) byName.put(f.getName(), f);
+        for (File f : soundFontFiles(new File(soundFontFolder))) byName.put(f.getName(), f);
+        for (File f : byName.values()) sets.add(new SoundSet(f.getName(), niceName(f), f));
+        return sets;
+    }
+
+    private static File[] soundFontFiles(File folder) {
+        if (folder == null) return new File[0];
+        File[] files = folder.listFiles((dir, name) -> {
             String n = name.toLowerCase();
             return n.endsWith(".sf2") || n.endsWith(".dls");
         });
-        if (files != null) {
-            Arrays.sort(files);
-            for (File f : files) sets.add(new SoundSet(f.getName(), niceName(f), f));
+        return files == null ? new File[0] : files;
+    }
+
+    /**
+     * SoundFonts shipped inside an installed release: a "soundfonts" folder next to the app's jar
+     * (e.g. .../Virtual Piano/app/soundfonts). null when running from the project.
+     */
+    static File bundledSoundFontFolder() {
+        if (!mySettings.isInstalledApp()) return null;
+        try {
+            File jar = new File(Instruments.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+            File folder = new File(jar.getParentFile(), "soundfonts");
+            return folder.isDirectory() ? folder : null;
+        } catch (Exception e) {
+            return null;
         }
-        return sets;
+    }
+
+    /** The first bundled SoundFont, or the built-in sounds when nothing is bundled. */
+    private static String defaultSoundSetId() {
+        File[] bundled = soundFontFiles(bundledSoundFontFolder());
+        if (bundled.length == 0) return BUILT_IN;
+        Arrays.sort(bundled);
+        return bundled[0].getName();
     }
 
     /** The chosen sound set (falls back to built-in if its file was removed). */

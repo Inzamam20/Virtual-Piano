@@ -899,11 +899,7 @@ public class sequenceGameController implements Initializable{
             public void changed(ObservableValue<? extends Number> observableValue, Number number, Number t1) {
                 mySliderInt = (int) mySlider.getValue();
                 OFFSET = 12 + 12*(mySliderInt);
-                try {
-                    loadChannel();
-                } catch (InvalidMidiDataException | IOException e) {
-                    throw new RuntimeException(e);
-                }
+                // nothing else to do: the shared synthesizer and the current channel (piano or drums) stay as they are
             }
         });
 
