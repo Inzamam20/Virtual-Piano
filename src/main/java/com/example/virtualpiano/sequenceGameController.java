@@ -50,6 +50,10 @@ import java.util.ResourceBundle;
 public class sequenceGameController implements Initializable{
 
     MidiChannel channel;
+    @FXML private ComboBox<String> instrumentBox;
+    @FXML private ComboBox<Instruments.SoundSet> soundSetBox;
+    private int channelNumber = 0;
+    private Synthesizer synth;
     public static int MIDI_CHANNEL = 0;
     //    private static int MIDI_CHANNEL = 9;
     private static int VELOCITY = 75;
@@ -165,6 +169,8 @@ public class sequenceGameController implements Initializable{
 
 
     @FXML protected void onGoBackBC(ActionEvent event) throws IOException {
+        if(recording) stopRecording();   // don't lose a recording when leaving the game
+        timeline.stop();
         if(mySettings.LoggedIn) MenuSwitch.MainMenu(event);
         else MenuSwitch.MasterMenu(event);
     }
@@ -172,16 +178,31 @@ public class sequenceGameController implements Initializable{
     @FXML protected void onRecordBC(){
         if(recording == false)
         {
-            recording = true;
-            audioRecorder.start();
+            try {
+                MidiRecorder.start();
+                recording = true;
+                recordingName.setText("Recording...");
+            } catch (InvalidMidiDataException e) {
+                recordingName.setText("Could not start recording");
+                System.out.println(e);
+            }
         }
         else
         {
-            recording = false;
-            audioRecorder.stop();
-            recordTime.setText("");
-            timeRecord.reset();
-            recordingName.setText("Saved as : " + audioRecorder.fileName);
+            stopRecording();
+        }
+    }
+
+    private void stopRecording() {
+        recording = false;
+        recordTime.setText("");
+        timeRecord.reset();
+        try {
+            MidiRecorder.stop();
+            recordingName.setText("Saved as : " + MidiRecorder.getFileName());
+        } catch (IOException e) {
+            recordingName.setText("Could not save recording");
+            System.out.println(e);
         }
     }
 
@@ -190,440 +211,481 @@ public class sequenceGameController implements Initializable{
     void onButtonPress01() {
         ft01.setShape(key01);
         ft01.play();
-        channel.noteOn(OFFSET +24, VELOCITY); // C2
+        playNote(OFFSET +24, VELOCITY); // C2
     }
 
     @FXML
     void onButtonPress02() {
         ft02.setShape(key02);
         ft02.play();
-        channel.noteOn(OFFSET +25, VELOCITY); // C#2
+        playNote(OFFSET +25, VELOCITY); // C#2
     }
 
     @FXML
     void onButtonPress03() {
         ft03.setShape(key03);
         ft03.play();
-        channel.noteOn(OFFSET +26, VELOCITY); // D2
+        playNote(OFFSET +26, VELOCITY); // D2
     }
 
     @FXML
     void onButtonPress04() {
         ft04.setShape(key04);
         ft04.play();
-        channel.noteOn(OFFSET +27, VELOCITY); // D#2
+        playNote(OFFSET +27, VELOCITY); // D#2
     }
 
     @FXML
     void onButtonPress05() {
         ft05.setShape(key05);
         ft05.play();
-        channel.noteOn(OFFSET +28, VELOCITY); // E2
+        playNote(OFFSET +28, VELOCITY); // E2
     }
 
     @FXML
     void onButtonPress06() {
         ft06.setShape(key06);
         ft06.play();
-        channel.noteOn(OFFSET +29, VELOCITY); // F2
+        playNote(OFFSET +29, VELOCITY); // F2
     }
 
     @FXML
     void onButtonPress07() {
         ft07.setShape(key07);
         ft07.play();
-        channel.noteOn(OFFSET +30, VELOCITY); // F#2
+        playNote(OFFSET +30, VELOCITY); // F#2
     }
 
     @FXML
     void onButtonPress08() {
         ft08.setShape(key08);
         ft08.play();
-        channel.noteOn(OFFSET +31, VELOCITY); // G2
+        playNote(OFFSET +31, VELOCITY); // G2
     }
 
     @FXML
     void onButtonPress09() {
         ft09.setShape(key09);
         ft09.play();
-        channel.noteOn(OFFSET +32, VELOCITY); // G#2
+        playNote(OFFSET +32, VELOCITY); // G#2
     }
 
     @FXML
     void onButtonPress10() {
         ft10.setShape(key10);
         ft10.play();
-        channel.noteOn(OFFSET +33, VELOCITY); // A2
+        playNote(OFFSET +33, VELOCITY); // A2
     }
 
     @FXML
     void onButtonPress11() {
         ft11.setShape(key11);
         ft11.play();
-        channel.noteOn(OFFSET +34, VELOCITY); // A#2
+        playNote(OFFSET +34, VELOCITY); // A#2
     }
 
     @FXML
     void onButtonPress12() {
         ft12.setShape(key12);
         ft12.play();
-        channel.noteOn(OFFSET +35, VELOCITY); // B2
+        playNote(OFFSET +35, VELOCITY); // B2
     }
 
     @FXML
     void onButtonPress13() {
         ft13.setShape(key13);
         ft13.play();
-        channel.noteOn(OFFSET +36, VELOCITY); // C3
+        playNote(OFFSET +36, VELOCITY); // C3
     }
 
     @FXML
     void onButtonPress14() {
         ft14.setShape(key14);
         ft14.play();
-        channel.noteOn(OFFSET +37, VELOCITY); // C#3
+        playNote(OFFSET +37, VELOCITY); // C#3
     }
 
     @FXML
     void onButtonPress15() {
         ft15.setShape(key15);
         ft15.play();
-        channel.noteOn(OFFSET +38, VELOCITY); // D3
+        playNote(OFFSET +38, VELOCITY); // D3
     }
 
     @FXML
     void onButtonPress16() {
         ft16.setShape(key16);
         ft16.play();
-        channel.noteOn(OFFSET +39, VELOCITY); // D#3
+        playNote(OFFSET +39, VELOCITY); // D#3
     }
 
     @FXML
     void onButtonPress17() {
         ft17.setShape(key17);
         ft17.play();
-        channel.noteOn(OFFSET +40, VELOCITY); // E3
+        playNote(OFFSET +40, VELOCITY); // E3
     }
 
     @FXML
     void onButtonPress18() {
         ft18.setShape(key18);
         ft18.play();
-        channel.noteOn(OFFSET +41, VELOCITY); // F3
+        playNote(OFFSET +41, VELOCITY); // F3
     }
 
     @FXML
     void onButtonPress19() {
         ft19.setShape(key19);
         ft19.play();
-        channel.noteOn(OFFSET +42, VELOCITY); // F#3
+        playNote(OFFSET +42, VELOCITY); // F#3
     }
 
     @FXML
     void onButtonPress20() {
         ft20.setShape(key20);
         ft20.play();
-        channel.noteOn(OFFSET +43, VELOCITY); // G3
+        playNote(OFFSET +43, VELOCITY); // G3
     }
 
     @FXML
     void onButtonPress21() {
         ft21.setShape(key21);
         ft21.play();
-        channel.noteOn(OFFSET +44, VELOCITY); // G#3
+        playNote(OFFSET +44, VELOCITY); // G#3
     }
 
     @FXML
     void onButtonPress22() {
         ft22.setShape(key22);
         ft22.play();
-        channel.noteOn(OFFSET +45, VELOCITY); // A3
+        playNote(OFFSET +45, VELOCITY); // A3
     }
 
     @FXML
     void onButtonPress23() {
         ft23.setShape(key23);
         ft23.play();
-        channel.noteOn(OFFSET +46, VELOCITY); // A#3
+        playNote(OFFSET +46, VELOCITY); // A#3
     }
 
     @FXML
     void onButtonPress24() {
         ft24.setShape(key24);
         ft24.play();
-        channel.noteOn(OFFSET +47, VELOCITY); // B3
+        playNote(OFFSET +47, VELOCITY); // B3
     }
 
     @FXML
     void onButtonPress25() {
         ft25.setShape(key25);
         ft25.play();
-        channel.noteOn(OFFSET +48, VELOCITY); // C4
+        playNote(OFFSET +48, VELOCITY); // C4
     }
 
     @FXML
     void onButtonPress26() {
         ft26.setShape(key26);
         ft26.play();
-        channel.noteOn(OFFSET +49, VELOCITY); // C#4
+        playNote(OFFSET +49, VELOCITY); // C#4
     }
 
     @FXML
     void onButtonPress27() {
         ft27.setShape(key27);
         ft27.play();
-        channel.noteOn(OFFSET +50, VELOCITY); // D4
+        playNote(OFFSET +50, VELOCITY); // D4
     }
 
     @FXML
     void onButtonPress28() {
         ft28.setShape(key28);
         ft28.play();
-        channel.noteOn(OFFSET +51, VELOCITY); // D#4
+        playNote(OFFSET +51, VELOCITY); // D#4
     }
 
     @FXML
     void onButtonPress29() {
         ft29.setShape(key29);
         ft29.play();
-        channel.noteOn(OFFSET +52, VELOCITY); // E4
+        playNote(OFFSET +52, VELOCITY); // E4
     }
 
     @FXML
     void onButtonPress30() {
         ft30.setShape(key30);
         ft30.play();
-        channel.noteOn(OFFSET +53, VELOCITY); // F4
+        playNote(OFFSET +53, VELOCITY); // F4
     }
 
     @FXML
     void onButtonPress31() {
         ft31.setShape(key31);
         ft31.play();
-        channel.noteOn(OFFSET +54, VELOCITY); // F#4
+        playNote(OFFSET +54, VELOCITY); // F#4
     }
 
     @FXML
     void onButtonPress32() {
         ft32.setShape(key32);
         ft32.play();
-        channel.noteOn(OFFSET +55, VELOCITY); // G4
+        playNote(OFFSET +55, VELOCITY); // G4
     }
 
     @FXML
     void onButtonPress33() {
         ft33.setShape(key33);
         ft33.play();
-        channel.noteOn(OFFSET +56, VELOCITY); // G#4
+        playNote(OFFSET +56, VELOCITY); // G#4
     }
 
     @FXML
     void onButtonPress34() {
         ft34.setShape(key34);
         ft34.play();
-        channel.noteOn(OFFSET +57, VELOCITY); // A4
+        playNote(OFFSET +57, VELOCITY); // A4
     }
 
     @FXML
     void onButtonPress35() {
         ft35.setShape(key35);
         ft35.play();
-        channel.noteOn(OFFSET +58, VELOCITY); // A#4
+        playNote(OFFSET +58, VELOCITY); // A#4
     }
 
     @FXML
     void onButtonPress36() {
         ft36.setShape(key36);
         ft36.play();
-        channel.noteOn(OFFSET +59, VELOCITY); // B4
+        playNote(OFFSET +59, VELOCITY); // B4
     }
 
     @FXML
     void onButtonPress37() {
         ft37.setShape(key37);
         ft37.play();
-        channel.noteOn(OFFSET +60, VELOCITY); // C5
+        playNote(OFFSET +60, VELOCITY); // C5
     }
 
     @FXML
     void onButtonPress38() {
         ft38.setShape(key38);
         ft38.play();
-        channel.noteOn(OFFSET +61, VELOCITY); // C#5
+        playNote(OFFSET +61, VELOCITY); // C#5
     }
 
     @FXML
     void onButtonPress39() {
         ft39.setShape(key39);
         ft39.play();
-        channel.noteOn(OFFSET +62, VELOCITY); // D5
+        playNote(OFFSET +62, VELOCITY); // D5
     }
 
     @FXML
     void onButtonPress40() {
         ft40.setShape(key40);
         ft40.play();
-        channel.noteOn(OFFSET +63, VELOCITY); // D#5
+        playNote(OFFSET +63, VELOCITY); // D#5
     }
     @FXML
     void onButtonPress41() {
         ft41.setShape(key41);
         ft41.play();
-        channel.noteOn(OFFSET +64, VELOCITY); // E5
+        playNote(OFFSET +64, VELOCITY); // E5
     }
 
     @FXML
     void onButtonPress42() {
         ft42.setShape(key42);
         ft42.play();
-        channel.noteOn(OFFSET +65, VELOCITY); // F5
+        playNote(OFFSET +65, VELOCITY); // F5
     }
 
     @FXML
     void onButtonPress43() {
         ft43.setShape(key43);
         ft43.play();
-        channel.noteOn(OFFSET +66, VELOCITY); // F#5
+        playNote(OFFSET +66, VELOCITY); // F#5
     }
 
     @FXML
     void onButtonPress44() {
         ft44.setShape(key44);
         ft44.play();
-        channel.noteOn(OFFSET +67, VELOCITY); // G5
+        playNote(OFFSET +67, VELOCITY); // G5
     }
 
     @FXML
     void onButtonPress45() {
         ft45.setShape(key45);
         ft45.play();
-        channel.noteOn(OFFSET +68, VELOCITY); // G#5
+        playNote(OFFSET +68, VELOCITY); // G#5
     }
 
     @FXML
     void onButtonPress46() {
         ft46.setShape(key46);
         ft46.play();
-        channel.noteOn(OFFSET +69, VELOCITY); // A5
+        playNote(OFFSET +69, VELOCITY); // A5
     }
 
     @FXML
     void onButtonPress47() {
         ft47.setShape(key47);
         ft47.play();
-        channel.noteOn(OFFSET +70, VELOCITY); // A#5
+        playNote(OFFSET +70, VELOCITY); // A#5
     }
 
     @FXML
     void onButtonPress48() {
         ft48.setShape(key48);
         ft48.play();
-        channel.noteOn(OFFSET +71, VELOCITY); // B5
+        playNote(OFFSET +71, VELOCITY); // B5
     }
 
     @FXML
     void onButtonPress49() {
         ft49.setShape(key49);
         ft49.play();
-        channel.noteOn(OFFSET +72, VELOCITY); // C6
+        playNote(OFFSET +72, VELOCITY); // C6
     }
 
     @FXML
     void onButtonPress50() {
         ft50.setShape(key50);
         ft50.play();
-        channel.noteOn(OFFSET +73, VELOCITY); // C#6
+        playNote(OFFSET +73, VELOCITY); // C#6
     }
 
     @FXML
     void onButtonPress51() {
         ft51.setShape(key51);
         ft51.play();
-        channel.noteOn(OFFSET +74, VELOCITY); // D6
+        playNote(OFFSET +74, VELOCITY); // D6
     }
 
     @FXML
     void onButtonPress52() {
         ft52.setShape(key52);
         ft52.play();
-        channel.noteOn(OFFSET +75, VELOCITY); // D#6
+        playNote(OFFSET +75, VELOCITY); // D#6
     }
 
     @FXML
     void onButtonPress53() {
         ft53.setShape(key53);
         ft53.play();
-        channel.noteOn(OFFSET +76, VELOCITY); // E6
+        playNote(OFFSET +76, VELOCITY); // E6
     }
 
     @FXML
     void onButtonPress54() {
         ft54.setShape(key54);
         ft54.play();
-        channel.noteOn(OFFSET +77, VELOCITY); // F6
+        playNote(OFFSET +77, VELOCITY); // F6
     }
 
     @FXML
     void onButtonPress55() {
         ft55.setShape(key55);
         ft55.play();
-        channel.noteOn(OFFSET +78, VELOCITY); // F#6
+        playNote(OFFSET +78, VELOCITY); // F#6
     }
 
     @FXML
     void onButtonPress56() {
         ft56.setShape(key56);
         ft56.play();
-        channel.noteOn(OFFSET +79, VELOCITY); // G6
+        playNote(OFFSET +79, VELOCITY); // G6
     }
 
     @FXML
     void onButtonPress57() {
         ft57.setShape(key57);
         ft57.play();
-        channel.noteOn(OFFSET +80, VELOCITY); // G#6
+        playNote(OFFSET +80, VELOCITY); // G#6
     }
 
     @FXML
     void onButtonPress58() {
         ft58.setShape(key58);
         ft58.play();
-        channel.noteOn(OFFSET +81, VELOCITY); // A6
+        playNote(OFFSET +81, VELOCITY); // A6
     }
 
     @FXML
     void onButtonPress59() {
         ft59.setShape(key59);
         ft59.play();
-        channel.noteOn(OFFSET +82, VELOCITY); // A#6
+        playNote(OFFSET +82, VELOCITY); // A#6
     }
 
     @FXML
     void onButtonPress60() {
         ft60.setShape(key60);
         ft60.play();
-        channel.noteOn(OFFSET +83, VELOCITY); // B6
+        playNote(OFFSET +83, VELOCITY); // B6
     }
     @FXML
     void onButtonPress61() {
         ft61.setShape(key61);
         ft61.play();
-        channel.noteOn(OFFSET +84, VELOCITY); // C7
+        playNote(OFFSET +84, VELOCITY); // C7
     }
 
 
+    /** Plays a note and, if a recording is running, adds it to the recording. */
+    private void playNote(int note, int velocity) {
+        // MIDI notes only go up to 127. At the top slider position the highest keys would go past it,
+        // and the synthesizer would play them all as note 127, so those keys stay silent instead.
+        if (note < 0 || note > 127) return;
+        channel.noteOn(note, velocity);
+        MidiRecorder.noteOn(channelNumber, note, velocity);
+    }
+
+    /** Instrument dropdown: switch the sound now, and note the switch in a running recording. */
+    @FXML protected void onInstrumentChosen() {
+        int program = instrumentBox.getSelectionModel().getSelectedIndex();
+        if (program < 0) return;
+        Instruments.setCurrent(program);   // also remembered for next time
+        Instruments.apply(channel, channelNumber);
+        MidiRecorder.instrumentChanged(channelNumber, program);
+        // give the keyboard back to the piano, so the next key press plays a note instead of moving the list
+        instrumentBox.getParent().requestFocus();
+    }
+
+    /** Sound-set dropdown: load the chosen SoundFont (in the background) and refresh the instrument list. */
+    @FXML protected void onSoundSetChosen() {
+        Instruments.SoundSet set = soundSetBox.getValue();
+        soundSetBox.getParent().requestFocus();   // keys play notes again
+        if (set == null || set.id().equals(Instruments.currentSoundSet().id())) return;
+        soundSetBox.setDisable(true);
+        instrumentBox.setDisable(true);
+        instrumentBox.setPromptText("Loading " + set.displayName() + "...");
+        instrumentBox.getSelectionModel().clearSelection();
+        Instruments.switchSoundSet(set, () -> {
+            soundSetBox.setDisable(false);
+            instrumentBox.setDisable(false);
+            Instruments.setUpPicker(instrumentBox, channelNumber == 9);
+            // the channel picks up the new sound set's instrument on its next program change
+            if (channelNumber == 9) channel.programChange(0);
+            else Instruments.apply(channel, channelNumber);
+        });
+    }
+
     private void loadChannel() throws InvalidMidiDataException, IOException {
         try {
-            Synthesizer synth = MidiSystem.getSynthesizer();
-            synth.open();
-            synth.loadInstrument(synth.getDefaultSoundbank().getInstruments()[0]);
+            // one synthesizer shared by the piano and game screens, loaded once with the chosen sound set,
+            // so opening the screen or moving the tuner doesn't reload a (possibly big) SoundFont
+            synth = Instruments.synth();
 
 //            Soundbank soundbank = MidiSystem.getSoundbank(new File("Essential_Keys_sforzando-v9.6.sf2"));
 //            Instrument[] instruments = soundbank.getInstruments();
 //            Instrument instrument = instruments[11];
 //            synth.loadInstrument(instrument);
 
-            channel = synth.getChannels()[MIDI_CHANNEL];
+            channelNumber = MIDI_CHANNEL;
+            channel = synth.getChannels()[channelNumber];
+            Instruments.apply(channel, channelNumber);   // keep the chosen instrument
         } catch (MidiUnavailableException e) {
             System.out.println("Cannot get Synthesizer");
             throw new RuntimeException(e);
@@ -827,16 +889,17 @@ public class sequenceGameController implements Initializable{
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
 //        System.out.println(mySettings.intCodetoChar(mySettings.buttonToCode[1]));
+        Instruments.setUpPicker(instrumentBox, channelNumber == 9);
+        Instruments.setUpSoundSetPicker(soundSetBox);
+
+        // OFFSET is static, so it keeps the octave chosen last time: show that on the slider
+        mySlider.setValue((OFFSET - 12) / 12);
         mySlider.valueProperty().addListener(new ChangeListener<Number>() {
             @Override
             public void changed(ObservableValue<? extends Number> observableValue, Number number, Number t1) {
                 mySliderInt = (int) mySlider.getValue();
                 OFFSET = 12 + 12*(mySliderInt);
-                try {
-                    loadChannel();
-                } catch (InvalidMidiDataException | IOException e) {
-                    throw new RuntimeException(e);
-                }
+                // nothing else to do: the shared synthesizer and the current channel (piano or drums) stay as they are
             }
         });
 

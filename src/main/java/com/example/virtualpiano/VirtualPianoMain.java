@@ -18,7 +18,7 @@ public class VirtualPianoMain extends Application {
         stage.setResizable(false);
         Scene scene = new Scene(fxmlLoader.load(), mySettings.X, mySettings.Y);
         stage.setTitle("Virtual Piano - By HUNDRED");
-        Image icon = new Image(mySettings.iconPath);
+        Image icon = new Image(VirtualPianoMain.class.getResourceAsStream("/com/example/img/logo.png"));
         stage.getIcons().add(icon);
         stage.setScene(scene);
         stage.show();

@@ -26,9 +26,50 @@ public class mySettings {
     public static char[] intCodeToChar = new char[MAXCODE];
     public static int[] charToIntCode = new int[MAXCODE];
 
-    public static String iconPath = "D:\\GitHUB\\Virtual-Piano\\src\\main\\resources\\com\\example\\img\\logo.png";
+    // Where everything the app saves lives:
+    //  - run from the project (mvnw javafx:run): inside the project folder (data/ and recordings/ are git-ignored)
+    //  - installed from a release: a "VirtualPiano" folder in the user's home folder
+    //    (C:\Users\<name>\VirtualPiano, ~/VirtualPiano), because the install folder
+    //    (e.g. C:\Program Files) can't be written to
+    public static String appDataPath = isInstalledApp() ? userDataFolder() : findProjectFolder();
 
-    public static String folderPath = "D:\\Github\\Virtual-Piano\\recordings";
+    // SQLite database file (created automatically on first run): <data folder>/data/piano.db
+    public static String databasePath = appDataPath + File.separator + "data" + File.separator + "piano.db";
+
+    // Where recordings are saved: <data folder>/recordings
+    public static String folderPath = appDataPath + File.separator + "recordings";
+    static {
+        new File(folderPath).mkdirs();
+        // an installed app also gets an empty soundfonts folder, so users can see where SoundFonts go
+        if (isInstalledApp()) new File(appDataPath, "soundfonts").mkdirs();
+    }
+
+    /** True when running as an app built by jpackage (an installed release), not from the project. */
+    public static boolean isInstalledApp() {
+        return System.getProperty("jpackage.app-path") != null;
+    }
+
+    /** <user home>/VirtualPiano, e.g. C:\Users\<name>\VirtualPiano (not inside OneDrive). */
+    private static String userDataFolder() {
+        return new File(System.getProperty("user.home"), "VirtualPiano").getAbsolutePath();
+    }
+
+    /**
+     * The project folder, found from where the compiled classes are (<project>/target/classes),
+     * so it is the same no matter which folder the app is started from.
+     */
+    private static String findProjectFolder() {
+        try {
+            File classes = new File(mySettings.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+            File target = classes.getParentFile();
+            if (classes.getName().equals("classes") && target != null && target.getName().equals("target")) {
+                return target.getParentFile().getAbsolutePath();
+            }
+        } catch (Exception ignored) {
+        }
+        // e.g. when packaged as a jar: fall back to the folder the app was started from
+        return new File(System.getProperty("user.dir")).getAbsolutePath();
+    }
 
     public static void openFolder(String folderPath) {
         if (Desktop.isDesktopSupported()) {

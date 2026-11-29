@@ -26,6 +26,13 @@
             <version>19</version>
         </dependency>
 
+        <!-- SQLite: the database is a single local file, no database server needed -->
+        <dependency>
+            <groupId>org.xerial</groupId>
+            <artifactId>sqlite-jdbc</artifactId>
+            <version>3.46.1.0</version>
+        </dependency>
+
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>
@@ -60,7 +67,7 @@
                         <!-- Default configuration for running with: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>com.example.virtualpiano/com.example.virtualpiano.HelloApplication</mainClass>
+                            <mainClass>com.example.virtualpiano/com.example.virtualpiano.VirtualPianoMain</mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>
