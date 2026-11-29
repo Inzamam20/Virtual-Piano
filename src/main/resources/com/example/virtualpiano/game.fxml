@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.Slider?>
@@ -185,6 +186,18 @@
                   <Font size="18.0" />
                </font>
             </Label>
+            <Label layoutX="180.0" layoutY="146.0" styleClass="labelwhite" text="Sound set" textFill="WHITE">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <ComboBox fx:id="soundSetBox" focusTraversable="false" layoutX="180.0" layoutY="166.0" onAction="#onSoundSetChosen" prefHeight="30.0" prefWidth="150.0" />
+            <Label layoutX="180.0" layoutY="204.0" styleClass="labelwhite" text="Instrument" textFill="WHITE">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <ComboBox fx:id="instrumentBox" focusTraversable="false" layoutX="180.0" layoutY="225.0" onAction="#onInstrumentChosen" prefHeight="30.0" prefWidth="150.0" />
             <Slider fx:id="mySlider" blockIncrement="1.0" layoutX="31.0" layoutY="225.0" majorTickUnit="1.0" max="3.0" min="-3.0" minorTickCount="1" prefHeight="38.0" prefWidth="132.0" showTickMarks="true" snapToTicks="true" />
             <Label layoutX="47.0" layoutY="204.0" prefHeight="18.0" prefWidth="214.0" styleClass="labelwhite" text="Tuner" textFill="WHITE">
                <font>

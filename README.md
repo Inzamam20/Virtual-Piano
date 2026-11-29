@@ -1,57 +1,374 @@
-# Virtual-Piano
-Piano Application implemented in Java, utilizing Java Sound API and MiDi Library for enhanced musical experience.
-You can use this application to play, record, and explore various tunes on a virtual piano.
+<h1 align="center">🎹 Virtual Piano</h1>
 
-## Features
+<p align="center">
+  Play, record and replay music on a 61-key desktop piano, with your mouse or your computer keyboard.
+</p>
 
-- You can make your own account for saving your settings or play without account.
-- The app features both a white mode and dark mode for eye relief.
-- You can play using both mouse and keyboard.
-- You can change the key bindings for each note.
-- You play a mini-game and see your score at the end.
-- You can setup a global chat using the database key api and talk with people using the same app.
-- You can change your account password and preferences.
-- You can type "hundred" on the menu to turn the piano into drums :D
-- You can record your audio and set a predefined path where the audio file will be saved.
-- There is a frequency tuner to emulate a full piano.
-- You can play game where the instructions will be given to play a specific song.
-- You can see your score and also the global score made by others.
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 21">
+  <img src="https://img.shields.io/badge/JavaFX-19-0B6FB6?style=for-the-badge" alt="JavaFX 19">
+  <img src="https://img.shields.io/badge/Java_Sound-MIDI-A455ED?style=for-the-badge" alt="Java Sound MIDI">
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite">
+  <img src="https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white" alt="Maven">
+  <img src="https://img.shields.io/badge/FXML_+_CSS-UI-2965F1?style=for-the-badge&logo=css&logoColor=white" alt="FXML and CSS">
+</p>
 
-## Getting Started
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-Windows_|_macOS_|_Linux-555555?style=flat-square" alt="Platforms">
+  <img src="https://img.shields.io/badge/database_server-not_needed-2EA44F?style=flat-square" alt="No database server needed">
+  <img src="https://img.shields.io/badge/IDE-not_needed-2EA44F?style=flat-square" alt="No IDE needed">
+</p>
 
-Follow these instructions to run the project on your local machine.
+<p align="center">
+  <a href="https://youtu.be/JlSNM7Z-yx4">
+    <img src="https://img.youtube.com/vi/JlSNM7Z-yx4/0.jpg" alt="Virtual Piano demo video" width="560">
+  </a>
+  <br>
+  <sub>▶ Click to watch the demo</sub>
+</p>
 
-### Prerequisites
+<p align="center">
+  <a href="#-features">Features</a> •
+  <a href="#-getting-started">Getting started</a> •
+  <a href="#-using-the-app">Using the app</a> •
+  <a href="#-how-it-works">How it works</a> •
+  <a href="#-project-structure">Project structure</a> •
+  <a href="#-troubleshooting">Troubleshooting</a>
+</p>
 
-Before running the project, ensure you have the following set up:
+## 🧰 Built with
 
-- [Java Development Kit (JDK)](https://www.oracle.com/java/technologies/javase-downloads.html) installed.
-- JavaFX
-- Scene Builder
-- [MySQL Workbench](https://www.mysql.com/products/workbench/) (for database configuration).
+| | Technology | Used for |
+|---|---|---|
+| ☕ | **Java 21** (OpenJDK, Temurin) | the language; the code targets Java 19+ |
+| 🖼️ | **JavaFX 19** + **FXML** + **CSS** | every window, screen layout and style, in dark and light versions |
+| 🎵 | **Java Sound API** (`javax.sound.midi`) | the built-in synthesizer with 128 instruments and drums, SoundFont (`.sf2`) loading, MIDI recording and playback |
+| 🗄️ | **SQLite** (`sqlite-jdbc`) | accounts, settings, key bindings, songs, scores and chat, in one local file |
+| 📦 | **Maven** (wrapper included) + `javafx-maven-plugin` | downloads the libraries, builds and runs the app |
+| 🎨 | **Scene Builder** (optional) | editing the `.fxml` screens visually |
 
+## ✨ Features
 
-### Installation
+Without an account:
 
-1. Clone the repository to your local machine:
+- **61-key piano** you can play with the mouse or the computer keyboard
+- **Octave tuner** to shift the keyboard up or down three octaves and reach a full piano range
+- **128 instruments**: piano, organ, guitars, violin, cello, strings, choir, brass, flute, synths and more
+- **Sound sets**: switch between Java's built-in sounds and any `.sf2` SoundFonts you add to `soundfonts/` for much
+  more realistic instruments
+- **MIDI recording**: press *Record*, play, press *Record* again and a `.mid` file is saved, including every
+  instrument switch
+- **Playback**: press *▶ Play* to choose a recording and hear it with the same piano sound as the app
+- **Dark and light mode** (*Toggle Theme*)
 
-   ```bash
-   git clone https://github.com/Inzamam20/Virtual-Piano.git
+After you *Sign Up* / *Sign In*:
 
-2. Update the mySettings.java file:
-     * Set the absolute path for the logo.png file located inside the resources/images directory.
-     * Set the recording path to a directory of your choice, where you want to save your recorded tunes.
+- **Custom key bindings** for every key, saved to your account (*Settings → Change Keybinds*)
+- **Song game** (*Play Game*): follow the on-screen sequence for a song, get a score, and see your best and the
+  overall best
+- **Community chat** between accounts on the same computer
+- **Settings**: dark mode, change password, reset key bindings, open the recordings folder
+- **Easter egg**: type `hundred` on the main menu and the piano turns into a drum kit
 
-3. Database Configuration:
-     * Use MySQL Workbench to import and sync the database. You can find the database file in the **`libs/Database`** folder as **`Piano_Application.sql`**.
-     * Alternatively, create a piano_application schema and create the necessary tables by following the SQL file in your own database.
+## 🚀 Getting started
 
-4. Update the database connection settings:
-     * Open the **`SQL.java`** file and update the database username, password, URL, and class names according to your database configuration.
+The only thing you need to install is **Java (a JDK, version 19 or newer; 21 recommended)**. Everything else is
+downloaded automatically: the included Maven wrapper (`mvnw` / `mvnw.cmd`) downloads Maven, and Maven downloads
+JavaFX and the SQLite driver.
 
+### 1. Install Java (JDK 21)
 
-## Demo
+<details open>
+<summary><b>🪟 Windows</b></summary>
 
-Check out a short demo of the Virtual Piano:
+**Option A: one command** (Windows 10/11, in PowerShell or Command Prompt):
 
-[![Virtual Piano Demo](https://img.youtube.com/vi/JlSNM7Z-yx4/0.jpg)](https://youtu.be/JlSNM7Z-yx4)
+```powershell
+winget install EclipseAdoptium.Temurin.21.JDK
+```
+
+**Option B: installer**
+
+1. Go to [adoptium.net](https://adoptium.net/temurin/releases/?version=21&os=windows) and download the **JDK 21**
+   `.msi` installer for Windows x64.
+2. Run it. On the *Custom Setup* page, set **"Set JAVA_HOME variable"** to *"Will be installed on local hard
+   drive"*. *"Add to PATH"* is already on.
+3. Finish the installer.
+</details>
+
+<details>
+<summary><b>🍎 macOS</b></summary>
+
+With [Homebrew](https://brew.sh/):
+
+```bash
+brew install --cask temurin@21
+```
+
+Or download the **JDK 21** `.pkg` installer from
+[adoptium.net](https://adoptium.net/temurin/releases/?version=21&os=mac) (pick *aarch64* for Apple Silicon M1/M2/M3,
+*x64* for Intel Macs) and run it.
+</details>
+
+<details>
+<summary><b>🐧 Linux</b></summary>
+
+Ubuntu / Debian:
+
+```bash
+sudo apt update && sudo apt install openjdk-21-jdk
+```
+
+Fedora:
+
+```bash
+sudo dnf install java-21-openjdk-devel
+```
+
+Arch:
+
+```bash
+sudo pacman -S jdk21-openjdk
+```
+</details>
+
+**Check that it worked.** Open a **new** terminal (old ones don't see the new Java) and run:
+
+```bash
+java -version
+```
+
+It should say `21` (for example `openjdk version "21.0.x"`). If it still shows an old version like `1.8`, see
+[Troubleshooting](#-troubleshooting).
+
+### 2. Download the project
+
+```bash
+git clone https://github.com/Inzamam20/Virtual-Piano.git
+cd Virtual-Piano
+```
+
+No Git? On the GitHub page click **Code → Download ZIP**, unzip it, and open a terminal in that folder.
+
+### 3. Run
+
+Windows:
+
+```powershell
+.\mvnw.cmd javafx:run
+```
+
+macOS / Linux:
+
+```bash
+./mvnw javafx:run
+```
+
+The first run takes a few minutes while it downloads Maven, JavaFX and SQLite. Later runs start in seconds.
+
+## 🎼 Using the app
+
+### Recording
+
+1. Open the piano.
+2. Click **Record**. A timer starts.
+3. Play. Every note is recorded with its timing, whether you play with the mouse or the keyboard, on piano or drums,
+   in any octave.
+4. Click **Record** again. The screen shows the saved file's name, e.g. `Saved as : 2026-11-29-21-31-10.mid`.
+
+The game screen has the same **Record** button. If you leave the piano or game screen while recording, the recording
+is saved automatically.
+
+### Instruments
+
+The **Instrument** dropdown next to the *Tuner* lists every instrument in the current sound set: 128 General MIDI
+instruments, from *1. Piano 1* to *128. Gun Shot*. Pick one and the keys play with it straight away. The choice is kept
+when you move the tuner, and it's shared between the piano and the game.
+
+While recording, every switch is saved at the moment you make it. A recording that goes from piano to violin halfway
+through plays back the same way. In drum mode (the `hundred` easter egg) the dropdown is disabled, because drums always
+use the drum channel.
+
+### Sound sets (SoundFonts)
+
+Java's built-in sounds are small and a bit retro. For much more realistic instruments, download **SoundFonts** (`.sf2`
+files) and put them in the project's [`soundfonts/`](soundfonts/) folder. You can add as many as you like.
+
+The **Sound set** dropdown, above *Instrument*, lists *Java Built-in (default)* plus every SoundFont in the folder,
+with a readable name (for example `SalC5Light2.sf2` shows as *Salamander Grand Piano (Light)*). Pick one and it loads in
+the background. The piano keeps working while it loads, and then the instrument list updates. The piano, the game and
+the player all use the chosen set, and it's remembered next time. Files added while the app is running show up the next
+time you open the piano.
+
+A SoundFont is loaded **on top of** the built-in sounds. Anything it doesn't contain still plays with the built-in sound
+and is marked `· built-in` in the instrument list. So a piano-only SoundFont gives you its real piano, while violin,
+flute and drum mode keep working.
+
+| SoundFont | Size | Good for | Licence |
+|---|---|---|---|
+| **GeneralUser GS** by S. Christian Collins | ~30 MB | **best all-rounder to start with**: every instrument well balanced, small and fast to load | free to use and share; see its licence file |
+| **FluidR3_GM** | ~140 MB | a classic full General MIDI set, strong pianos and strings | MIT |
+| **MuseScore_General** | ~200 MB | richest orchestral sound (strings, brass, choir) and good pianos | MIT |
+| **Salamander Grand Piano** (`.sf2` versions) | varies | piano only, the most realistic grand piano; other instruments won't exist | CC-BY |
+
+Things to know:
+
+- Java can read **`.sf2`** (and `.dls`) files, but **not `.sf3`** (compressed). Some SoundFonts are offered as both,
+  so pick the `.sf2` download.
+- SoundFonts are git-ignored because of their size, so they stay on your computer. Check each one's licence before
+  sharing it.
+- Big SoundFonts take a second or two to load the first time you pick them.
+
+### Playback
+
+Click **▶ Play**, pick a `.mid` file, and it plays through the same synthesizer and piano sound the app uses, so it
+sounds exactly like it did when you played it. Click **■ Stop** to stop early.
+
+Recordings are standard MIDI files, so they also open in any MIDI player or music program, for example MuseScore
+(which shows them as sheet music), GarageBand or a DAW. Other programs use their own instruments, so they will sound
+a bit different from the app.
+
+### Where your data is saved
+
+Everything is kept inside the project folder:
+
+| | Location |
+|---|---|
+| Database | `data/piano.db` |
+| Recordings | `recordings/` |
+
+Both folders, and any `*.db` file, are listed in `.gitignore`, so your database and recordings are **never committed
+or pushed**. Both folders are created automatically when the app first needs them. Because the data lives in the
+project folder, deleting or re-cloning the project also removes it, so back up `data/` and `recordings/` first if you
+need them.
+
+The app finds the project folder from where its compiled classes are, so it uses the same folders whichever folder you
+start it from. *Settings → Open Record folder* opens the recordings folder (when signed in).
+
+The database is a single [SQLite](https://sqlite.org/) file that the app creates on first run, including the game
+songs. It holds accounts, settings, key bindings, songs, scores and chat messages. To reset everything, close the app
+and delete `piano.db`.
+
+Because the database is local, chat and the overall best score only include accounts on the same computer.
+
+## 🔧 How it works
+
+### Sound
+
+The piano uses the synthesizer built into Java (`javax.sound.midi`). Each key calls `MidiChannel.noteOn(...)` on
+channel 0 (piano), or on channel 9 (drums) after the easter egg.
+
+### MIDI recording
+
+Every key press goes through one method, `Piano_Controller.playNote()`. It plays the sound and also passes the note to
+[`MidiRecorder`](src/main/java/com/example/virtualpiano/MidiRecorder.java):
+
+```
+key press ──► playNote() ──┬──► MidiChannel.noteOn()   → you hear it
+                           └──► MidiRecorder.noteOn()  → NOTE_ON event added to the Sequence,
+                                                         timestamped from when recording started
+Stop       ──► MidiSystem.write(sequence, 0, file)     → standard type-0 .mid file
+```
+
+- Timing is 480 ticks per quarter note at 120 BPM, so 960 ticks equal one second.
+- The on-screen piano never sends a *note off*: a note rings until it fades out by itself. The recorder therefore ends
+  a note when the same key is pressed again, or after 10 seconds, which lets it fade out naturally the way it did live.
+
+<details>
+<summary>Why not record with Java's <code>Sequencer</code>?</summary>
+
+The Java Sound tutorial records by connecting a MIDI input device's `Transmitter` to a `Sequencer`'s `Receiver`. That
+is designed for a hardware MIDI keyboard. In this app:
+
+1. Notes go straight to the synthesizer with `MidiChannel.noteOn()`, which bypasses every `Transmitter` and
+   `Receiver`, so a recording `Sequencer` never receives anything. This is why an earlier attempt produced empty files.
+2. Even when notes are sent to `sequencer.getReceiver()` directly, a `Sequencer` recording into an empty sequence stamps
+   every note at tick 0, unless the code passes its own timestamps.
+
+Since the app has to create the messages and the timestamps itself anyway, `MidiRecorder` simply adds them to the
+`Track` directly.
+</details>
+
+### Playback
+
+[`MidiPlayer`](src/main/java/com/example/virtualpiano/MidiPlayer.java) loads the file into a `Sequencer` and connects it
+to a new synthesizer with the same sound set as the piano. The instrument switches stored in the file are applied as
+it plays.
+
+### Instruments
+
+[`Instruments`](src/main/java/com/example/virtualpiano/Instruments.java) is the app's sound engine. It keeps **one
+synthesizer shared by the piano and game screens**, opened once, so opening a screen or moving the tuner never reloads a
+big SoundFont. It lists the sound sets (built-in plus every SoundFont in `soundfonts/`), loads the chosen one on top of
+the built-in set in a background thread, lists the instruments, and saves the chosen sound set and instrument in
+`data/settings.properties`. Loading an instrument into the
+synthesizer does **not** select it: a channel keeps playing program 0 (piano) until `channel.programChange(n)` is
+called. That's the line that makes the dropdown work, and the recorder saves the same change as a MIDI
+`PROGRAM_CHANGE` event.
+
+### Database
+
+[`SQL.java`](src/main/java/com/example/virtualpiano/SQL.java) uses SQLite through JDBC (`org.xerial:sqlite-jdbc`). On
+first use it creates these tables:
+
+| Table | Stores |
+|---|---|
+| `virtualpiano` | accounts: username, password, last login, streak, dark mode |
+| `piano_settings` | key bindings per account |
+| `game` | game songs (seeded with 3 songs) |
+| `scores` | each account's best score per song |
+| `messages` | chat messages |
+
+## 📁 Project structure
+
+```
+data/piano.db                    your database (created on first run, git-ignored)
+recordings/                      your recordings (git-ignored)
+soundfonts/                      put .sf2 SoundFonts here for more sound sets (the .sf2 files are git-ignored)
+src/main/java/com/example/virtualpiano/
+├── VirtualPianoMain.java        app entry point
+├── MenuSwitch.java              screen navigation and keyboard handling for each screen
+├── Piano_Controller.java        the piano screen: keys, octave tuner, Record and Play buttons
+├── MidiRecorder.java            records played notes into a .mid file
+├── MidiPlayer.java              plays .mid files with the app's sound
+├── Instruments.java             sound engine: shared synthesizer, sound sets, instruments, saved choices
+├── sequenceGameController.java  the song game (also has a Record button)
+├── SQL.java                     all database access (SQLite)
+├── mySettings.java              app-wide settings, key-binding tables, data and recordings paths
+├── *Controller.java             one controller per screen (login, register, menus, settings, chat, ...)
+├── audioRecorder.java           old microphone-to-WAV recorder (no longer used)
+└── MiDi.java                    early MIDI experiments (no longer used)
+src/main/resources/com/example/
+├── virtualpiano/*.fxml          screen layouts (dark and white versions)
+├── virtualpiano/*.css           styles
+└── img/                         images and icons
+```
+
+## 🩺 Troubleshooting
+
+**`PKIX path building failed` / certificate errors on the first run.** Something on your network (antivirus, company
+proxy) inspects HTTPS traffic, and Java doesn't trust its certificate. Tell Java to use the Windows certificate store:
+
+```powershell
+$env:JAVA_TOOL_OPTIONS = "-Djavax.net.ssl.trustStoreType=Windows-ROOT"; .\mvnw.cmd javafx:run
+```
+
+This is only needed while things are being downloaded.
+
+**`JAVA_HOME` not set, or it uses an old Java (e.g. 1.8).** Open a new terminal after installing the JDK and check with
+`java -version`. If it still shows the old version, set `JAVA_HOME` to the JDK 21 folder, for example
+`C:\Program Files\Eclipse Adoptium\jdk-21...`.
+
+**No sound.** Check that the system's default audio output works. The app uses Java's built-in synthesizer, which
+plays through the default output device.
+
+## 🎨 Editing the screens
+
+The screens are `.fxml` files in `src/main/resources/com/example/virtualpiano/`. You can edit them visually with
+[Scene Builder](https://gluonhq.com/products/scene-builder/), or as plain XML in any editor. Most screens have a dark
+version and a `...White.fxml` light version.
+
+## 🐞 Known issues
+
+- The daily login streak never increases, because of a date comparison bug in `SQL.loadSettings`.
+- Passwords are only lightly scrambled (XOR), not securely hashed. Don't reuse a real password.

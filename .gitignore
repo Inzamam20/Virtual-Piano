@@ -36,3 +36,13 @@ build/
 
 ### Mac OS ###
 .DS_Store
+### Virtual Piano user data (kept locally, never committed) ###
+/data/
+# any SQLite database file, wherever it ends up
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+

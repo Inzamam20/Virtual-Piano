@@ -3,6 +3,7 @@ module com.example.virtualpiano {
     requires javafx.fxml;
     requires java.sql;
     requires java.desktop;
+    requires org.xerial.sqlitejdbc;
 
 
     opens com.example.virtualpiano to javafx.fxml;
