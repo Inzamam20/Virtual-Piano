@@ -3,14 +3,18 @@
 # Make a release:   git tag v1.0.0   then   git push origin v1.0.0
 #   -> builds all three packages and creates the "v1.0.0" release with them attached.
 #
-# Test build only:  GitHub -> Actions -> "Build release packages" -> "Run workflow"
-#   -> builds all three packages and keeps them as downloadable artifacts (no release is created).
+# Test build only (no release is created; the packages are kept as downloadable artifacts):
+#   - open or update a pull request into master: it builds automatically, or
+#   - GitHub -> Actions -> "Build release packages" -> "Run workflow"
+#     (this button only appears once this file is on the default branch, master)
 
 name: Build release packages
 
 on:
   push:
     tags: ["v*"]
+  pull_request:
+    branches: [master]
   workflow_dispatch:
     inputs:
       version:
@@ -66,7 +70,8 @@ jobs:
           if [ "$GITHUB_REF_TYPE" = "tag" ]; then
             version="${GITHUB_REF_NAME#v}"
           else
-            version="${{ github.event.inputs.version }}"
+            # "Run workflow" uses the version typed in; pull-request builds use 1.0.0
+            version="${{ github.event.inputs.version || '1.0.0' }}"
           fi
           echo "Building version $version"
           echo "version=$version" >> "$GITHUB_OUTPUT"

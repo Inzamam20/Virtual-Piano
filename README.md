@@ -405,8 +405,10 @@ macOS and Linux machines, so you don't need any of them yourself.
 3. Watch it on the repository's **Actions** tab. After about 10 minutes, the **Releases** page has *v1.0.0* with the
    Windows, macOS and Linux files attached.
 
-**Test build without releasing:** **Actions → Build release packages → Run workflow**. The files appear as downloadable
-*artifacts* on that run, and no release is created.
+**Test build without releasing:** open a **pull request into `master`**, which builds all three packages automatically,
+or use **Actions → Build release packages → Run workflow**. GitHub only shows that button once the workflow file is on
+`master`. Either way, the files appear as downloadable *artifacts* at the bottom of the run's page, and no release is
+created.
 
 **Build locally:** `bash packaging/package.sh 1.0.0` (from Git Bash on Windows) builds the package for your own system
 into `target/release/`. The Windows `.msi` installer needs the [WiX Toolset 3](https://wixtoolset.org/); without it you
